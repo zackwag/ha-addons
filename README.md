@@ -7,6 +7,7 @@ Home Assistant apps (formerly add-ons) for my MQTT bridges.
 ## Apps
 
 - [Channels2MQTT](channels2mqtt) — Channels DVR recordings and upcoming shows as Home Assistant sensors
+- [Starling2MQTT](starling2mqtt) — Nest devices from a Starling Home Hub via MQTT Discovery
 
 ## Updates
 
