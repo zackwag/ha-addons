@@ -18,6 +18,9 @@ configuration:
   poll_interval_seconds:
     name: Poll interval
     description: How often to check ecobee, in seconds.
+  reminders_only:
+    name: Reminders only
+    description: Only create sensors for maintenance reminders (filters, HVAC, UV lamp), skipping alerts like a sensor's low battery.
   mqtt_discovery_prefix:
     name: MQTT Discovery prefix
     description: Defaults to homeassistant.

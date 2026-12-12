@@ -21,6 +21,7 @@ The app saves its refresh token and reuses it after restarts, so you only do thi
 | `mqtt_username` | — | MQTT username |
 | `mqtt_password` | — | MQTT password |
 | `poll_interval_seconds` | `300` | Poll interval in seconds; ecobee limits API calls per hour |
+| `reminders_only` | `false` | Only publish maintenance reminders, skipping alerts like a sensor's low battery |
 | `mqtt_discovery_prefix` | `homeassistant` | MQTT Discovery prefix |
 | `mqtt_topic_prefix` | `ecobeeAlerts2mqtt` | State topic prefix |
 
