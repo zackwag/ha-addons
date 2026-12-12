@@ -7,5 +7,3 @@
 
 * **channels2mqtt:** add icon and option translations ([#3](https://github.com/zackwag/ha-addons/issues/3)) ([1d00cad](https://github.com/zackwag/ha-addons/commit/1d00cad2d3d8bc8d1f5e21ea0b7c2637a4b472bc))
 * **channels2mqtt:** version the app separately from the bridge ([#4](https://github.com/zackwag/ha-addons/issues/4)) ([524c1ec](https://github.com/zackwag/ha-addons/commit/524c1eca49144efdf1cf95c17b10f05363300a7e))
-
-## Changelog
