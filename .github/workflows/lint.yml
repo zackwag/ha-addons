@@ -46,3 +46,7 @@ jobs:
         uses: frenck/action-addon-linter@v2.21.3
         with:
           path: ./starling2mqtt
+      - name: ecobeealerts2mqtt
+        uses: frenck/action-addon-linter@v2.21.3
+        with:
+          path: ./ecobeealerts2mqtt

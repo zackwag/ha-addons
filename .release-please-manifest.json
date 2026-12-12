@@ -1,4 +1,5 @@
 {
   "channels2mqtt": "1.8.0",
-  "starling2mqtt": "0.2.0"
+  "starling2mqtt": "0.2.0",
+  "ecobeealerts2mqtt": "0.1.0"
 }
