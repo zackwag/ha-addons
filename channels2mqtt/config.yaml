@@ -1,18 +1,20 @@
 name: Channels2MQTT
-version: "1.7.0" # x-release-please-version
+version: 1.8.0
 slug: channels2mqtt
-description: Channels DVR recordings and upcoming shows as Home Assistant sensors via MQTT Discovery
+description: >-
+  Channels DVR recordings and upcoming shows as Home Assistant sensors via MQTT
+  Discovery
 url: https://github.com/zackwag/channels2mqtt
 arch:
   - amd64
   - aarch64
 options:
-  channels_host: ""
+  channels_host: ''
   channels_port: 8089
   mqtt_host: core-mosquitto
   mqtt_port: 1883
-  mqtt_user: ""
-  mqtt_pass: ""
+  mqtt_user: ''
+  mqtt_pass: ''
   poll_interval: 60
   latest_include_watched: false
   all_include_watched: false
