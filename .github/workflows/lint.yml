@@ -31,3 +31,14 @@ jobs:
           reporter: local
           fail_level: error
           filter_mode: nofilter
+
+  # One step per add-on, so the required "Add-on Lint" check covers them all.
+  addon-lint:
+    name: Add-on Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: channels2mqtt
+        uses: frenck/action-addon-linter@v2.21.3
+        with:
+          path: ./channels2mqtt
