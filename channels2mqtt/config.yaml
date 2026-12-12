@@ -1,5 +1,5 @@
 name: Channels2MQTT
-version: "1.6.0"
+version: "1.7.0"
 slug: channels2mqtt
 description: Channels DVR recordings and upcoming shows as Home Assistant sensors via MQTT Discovery
 url: https://github.com/zackwag/channels2mqtt
