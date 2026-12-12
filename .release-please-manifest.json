@@ -1,3 +1,4 @@
 {
-  "channels2mqtt": "1.8.0"
+  "channels2mqtt": "1.8.0",
+  "starling2mqtt": "0.1.0"
 }

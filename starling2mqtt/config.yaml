@@ -1,0 +1,74 @@
+name: Starling2MQTT
+version: 0.1.0
+slug: starling2mqtt
+description: Nest devices from a Starling Home Hub in Home Assistant via MQTT Discovery
+url: https://github.com/zackwag/starling2mqtt
+arch:
+  - amd64
+  - aarch64
+options:
+  starling:
+    host: ''
+    port: 3080
+    api_key: ''
+    poll_interval: 2
+  mqtt:
+    broker: core-mosquitto
+    port: 1883
+    username: ''
+    password: ''
+  devices:
+    types:
+      - cam
+      - thermostat
+      - temp_sensor
+      - lock
+      - home_away_control
+      - weather
+    include: []
+    exclude: []
+  properties:
+    exclude:
+      - faceDetected:*
+      - supportsStreaming
+    include: []
+  snapshots:
+    enabled: true
+    interval: 300
+    events:
+      - motionDetected
+      - personDetected
+      - doorbellPushed
+schema:
+  starling:
+    host: str
+    port: port
+    api_key: password
+    poll_interval: float(0.5,)
+    device_refresh_interval: int(10,)?
+    request_timeout: int(1,)?
+  mqtt:
+    broker: str
+    port: port
+    username: str
+    password: password
+    client_id: str?
+    base_topic: str?
+    discovery_prefix: str?
+  devices:
+    types:
+      - list(cam|thermostat|temp_sensor|lock|home_away_control|weather|protect)
+    include:
+      - str
+    exclude:
+      - str
+  properties:
+    exclude:
+      - str
+    include:
+      - str
+  snapshots:
+    enabled: bool
+    interval: int(0,)
+    events:
+      - str

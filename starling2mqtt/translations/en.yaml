@@ -1,0 +1,82 @@
+configuration:
+  starling:
+    name: Starling Home Hub
+    description: Connection to the hub's Developer Connect API.
+    fields:
+      host:
+        name: Host
+        description: IP address or hostname of your Starling Home Hub.
+      port:
+        name: Port
+        description: HTTP port of the Developer Connect API.
+      api_key:
+        name: API key
+        description: From the Starling app under Developer Connect. Give it read; add write to control devices and camera for snapshots.
+      poll_interval:
+        name: Poll interval
+        description: Seconds between device polls. Reads are local and cheap.
+      device_refresh_interval:
+        name: Device refresh interval
+        description: Seconds between re-reading the device list and hub status. Defaults to 300.
+      request_timeout:
+        name: Request timeout
+        description: HTTP timeout in seconds. Defaults to 10.
+  mqtt:
+    name: MQTT
+    description: Broker connection.
+    fields:
+      broker:
+        name: Broker
+        description: MQTT broker host. Leave as core-mosquitto to use the Mosquitto broker app.
+      port:
+        name: Port
+        description: MQTT broker port.
+      username:
+        name: Username
+      password:
+        name: Password
+      client_id:
+        name: Client ID
+        description: MQTT client ID. Defaults to starling2mqtt.
+      base_topic:
+        name: Base topic
+        description: Root of every state and command topic. Defaults to starling2mqtt.
+      discovery_prefix:
+        name: Discovery prefix
+        description: Home Assistant MQTT discovery prefix. Defaults to homeassistant.
+  devices:
+    name: Devices
+    description: Which Nest devices to bridge.
+    fields:
+      types:
+        name: Device types
+        description: Device types to bridge.
+      include:
+        name: Include devices
+        description: Only bridge these devices, by ID or name (case-insensitive). Empty means all.
+      exclude:
+        name: Exclude devices
+        description: Never bridge these devices, by ID or name (case-insensitive).
+  properties:
+    name: Properties
+    description: Shell-style globs matched against property, <device name>/property and <device id>/property. An include match always beats an exclude.
+    fields:
+      exclude:
+        name: Exclude properties
+        description: Properties to skip. Keep faceDetected:* unless you want a binary sensor per known face on every camera.
+      include:
+        name: Include properties
+        description: Properties to keep even when an exclude matches, e.g. faceDetected:unfamiliar.
+  snapshots:
+    name: Snapshots
+    description: Still images from each camera as a camera entity. Needs the API key's camera permission.
+    fields:
+      enabled:
+        name: Enabled
+        description: Publish a snapshot camera entity per camera.
+      interval:
+        name: Refresh interval
+        description: Periodic refresh in seconds. 0 means snapshots are taken only for events and the button.
+      events:
+        name: Snapshot events
+        description: Properties whose change to true triggers a snapshot.

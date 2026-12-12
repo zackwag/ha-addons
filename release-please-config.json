@@ -16,6 +16,10 @@
     "channels2mqtt": {
       "component": "channels2mqtt",
       "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
+    },
+    "starling2mqtt": {
+      "component": "starling2mqtt",
+      "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
     }
   }
 }
