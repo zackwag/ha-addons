@@ -9,6 +9,7 @@ Home Assistant apps (formerly add-ons) for my MQTT bridges.
 - [Channels2MQTT](channels2mqtt) — Channels DVR recordings and upcoming shows as Home Assistant sensors
 - [Starling2MQTT](starling2mqtt) — Nest devices from a Starling Home Hub via MQTT Discovery
 - [EcobeeAlerts2MQTT](ecobeealerts2mqtt) — ecobee thermostat reminders as Home Assistant binary sensors
+- [NUT2MQTT](nut2mqtt) — UPS status and controls from Network UPS Tools, for local USB and remote UPSes
 
 ## Updates
 

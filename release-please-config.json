@@ -24,6 +24,10 @@
     "ecobeealerts2mqtt": {
       "component": "ecobeealerts2mqtt",
       "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
+    },
+    "nut2mqtt": {
+      "component": "nut2mqtt",
+      "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
     }
   }
 }
