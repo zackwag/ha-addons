@@ -1,5 +1,5 @@
 name: EcobeeAlerts2MQTT
-version: 0.1.0
+version: 0.2.0
 slug: ecobeealerts2mqtt
 description: >-
   ecobee thermostat reminders (filter changes, maintenance) as Home Assistant
