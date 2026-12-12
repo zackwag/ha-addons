@@ -20,6 +20,10 @@
     "starling2mqtt": {
       "component": "starling2mqtt",
       "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
+    },
+    "ecobeealerts2mqtt": {
+      "component": "ecobeealerts2mqtt",
+      "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
     }
   }
 }

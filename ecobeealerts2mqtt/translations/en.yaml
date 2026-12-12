@@ -1,0 +1,26 @@
+configuration:
+  ecobee_api_key:
+    name: ecobee API key
+    description: From your ecobee developer app, with the Smart Read scope.
+  ecobee_refresh_token:
+    name: ecobee refresh token
+    description: Skips the first-run PIN authorization. Only used until the app has saved its own token.
+  mqtt_host:
+    name: MQTT host
+    description: MQTT broker host. Leave as core-mosquitto to use the Mosquitto broker app.
+  mqtt_port:
+    name: MQTT port
+    description: MQTT broker port.
+  mqtt_username:
+    name: MQTT username
+  mqtt_password:
+    name: MQTT password
+  poll_interval_seconds:
+    name: Poll interval
+    description: How often to check ecobee, in seconds.
+  mqtt_discovery_prefix:
+    name: MQTT Discovery prefix
+    description: Defaults to homeassistant.
+  mqtt_topic_prefix:
+    name: MQTT topic prefix
+    description: Prefix for the state topics. Defaults to ecobeeAlerts2mqtt.

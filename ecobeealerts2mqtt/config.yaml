@@ -1,0 +1,27 @@
+name: EcobeeAlerts2MQTT
+version: 0.1.0
+slug: ecobeealerts2mqtt
+description: >-
+  ecobee thermostat reminders (filter changes, maintenance) as Home Assistant
+  binary sensors via MQTT Discovery
+url: https://github.com/zackwag/ecobeeAlerts2mqtt
+arch:
+  - amd64
+  - aarch64
+options:
+  ecobee_api_key: ''
+  mqtt_host: core-mosquitto
+  mqtt_port: 1883
+  mqtt_username: ''
+  mqtt_password: ''
+  poll_interval_seconds: 300
+schema:
+  ecobee_api_key: password
+  ecobee_refresh_token: password?
+  mqtt_host: str
+  mqtt_port: port
+  mqtt_username: str
+  mqtt_password: password
+  poll_interval_seconds: int(60,)
+  mqtt_discovery_prefix: str?
+  mqtt_topic_prefix: str?
