@@ -15,7 +15,7 @@
   "packages": {
     "channels2mqtt": {
       "component": "channels2mqtt",
-      "extra-files": ["config.yaml"]
+      "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
     }
   }
 }
