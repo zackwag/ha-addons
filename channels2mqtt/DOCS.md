@@ -8,7 +8,7 @@ Publishes Channels DVR recordings and upcoming scheduled shows to Home Assistant
 | --- | --- | --- |
 | `channels_host` | — | Channels DVR server IP or hostname |
 | `channels_port` | `8089` | Channels DVR server port |
-| `mqtt_host` | `core-mosquitto` | MQTT broker host; the default is the Mosquitto add-on |
+| `mqtt_host` | `core-mosquitto` | MQTT broker host; the default is the Mosquitto broker app |
 | `mqtt_port` | `1883` | MQTT broker port |
 | `mqtt_user` | — | MQTT username |
 | `mqtt_pass` | — | MQTT password |

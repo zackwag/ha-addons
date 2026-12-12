@@ -1,0 +1,41 @@
+configuration:
+  channels_host:
+    name: Channels DVR host
+    description: IP address or hostname of your Channels DVR server.
+  channels_port:
+    name: Channels DVR port
+    description: Port of your Channels DVR server.
+  mqtt_host:
+    name: MQTT host
+    description: MQTT broker host. Leave as core-mosquitto to use the Mosquitto broker app.
+  mqtt_port:
+    name: MQTT port
+    description: MQTT broker port.
+  mqtt_user:
+    name: MQTT username
+  mqtt_pass:
+    name: MQTT password
+  poll_interval:
+    name: Poll interval
+    description: How often to check Channels DVR, in seconds.
+  latest_include_watched:
+    name: Include watched in latest recording
+    description: Count recordings you've already watched when picking the latest recording.
+  all_include_watched:
+    name: Include watched in all recordings
+    description: Include recordings you've already watched in the all recordings sensor.
+  latest_include_in_progress:
+    name: Include in-progress in latest recording
+    description: Count recordings that are still recording when picking the latest recording.
+  include_imports:
+    name: Include imported recordings
+    description: Include recordings imported from watched folders (those without a channel).
+  mqtt_topic:
+    name: Latest recording topic
+    description: MQTT state topic for the latest recording sensor. Defaults to channels2mqtt/latest_recording.
+  upcoming_topic:
+    name: Upcoming recordings topic
+    description: MQTT state topic for the upcoming recordings sensor. Defaults to channels2mqtt/upcoming_recordings.
+  all_recordings_topic:
+    name: All recordings topic
+    description: MQTT state topic for the all recordings sensor. Defaults to channels2mqtt/all_recordings.
