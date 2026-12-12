@@ -1,1 +1,1 @@
-FROM zackwag/ecobeealerts2mqtt:1.4.0
+FROM zackwag/ecobeealerts2mqtt:1.5.0
