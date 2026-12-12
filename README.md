@@ -10,4 +10,4 @@ Home Assistant apps (formerly add-ons) for my MQTT bridges.
 
 ## Updates
 
-Each app runs the bridge's published Docker image. When a bridge releases, its release workflow opens a PR here bumping the app's `version`, so don't bump versions by hand.
+Each app has its own version, separate from its bridge's. Its `Dockerfile` is a single `FROM` line on the bridge's published image, which the Supervisor builds on install and update. When a bridge releases, its release workflow opens a PR here bumping that `FROM` tag. release-please then opens a release PR for the app, and merging that is what offers the update in Home Assistant. App-only changes (options, translations, docs) release the same way.
