@@ -12,5 +12,3 @@ usb: true
 udev: true
 map:
   - addon_config:rw
-options: {}
-schema: {}
