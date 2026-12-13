@@ -2,5 +2,5 @@
   "channels2mqtt": "1.8.0",
   "starling2mqtt": "0.2.0",
   "ecobeealerts2mqtt": "0.2.0",
-  "nut2mqtt": "0.3.0"
+  "nut2mqtt": "0.4.0"
 }

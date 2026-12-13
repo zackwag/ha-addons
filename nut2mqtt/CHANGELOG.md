@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.0](https://github.com/zackwag/ha-addons/compare/nut2mqtt-v0.3.0...nut2mqtt-v0.4.0) (2026-12-13)
+
+
+### Features
+
+* **nut2mqtt:** custom sensors, exclusions and driver options ([#19](https://github.com/zackwag/ha-addons/issues/19)) ([8af7bb2](https://github.com/zackwag/ha-addons/commit/8af7bb212490b973415ce1e836d78e836bc00a81))
+* **nut2mqtt:** update to 1.15.0 ([#20](https://github.com/zackwag/ha-addons/issues/20)) ([e320ee8](https://github.com/zackwag/ha-addons/commit/e320ee808b91659ae339b7af22413be1f65d3f1b))
+
 ## [0.3.0](https://github.com/zackwag/ha-addons/compare/nut2mqtt-v0.2.0...nut2mqtt-v0.3.0) (2026-12-13)
 
 
