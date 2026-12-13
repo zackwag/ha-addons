@@ -10,5 +10,24 @@ arch:
   - aarch64
 usb: true
 udev: true
-map:
-  - addon_config:rw
+options:
+  mqtt_broker: core-mosquitto
+  mqtt_port: 1883
+  mqtt_username: ''
+  mqtt_password: ''
+  upses:
+    - friendly_name: UPS
+      name: ups
+      driver: usbhid-ups
+schema:
+  mqtt_broker: str
+  mqtt_port: port
+  mqtt_username: str
+  mqtt_password: password
+  upses:
+    - friendly_name: str
+      name: str
+      host: str?
+      driver: str?
+      upscmd_username: str?
+      upscmd_password: password?

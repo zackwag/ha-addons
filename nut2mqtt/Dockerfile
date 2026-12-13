@@ -1,3 +1,3 @@
-FROM zackwag/nut2mqtt:1.13.0
-# The app's config folder holds the NUT server config and one bridge config per UPS.
-ENV NUT2MQTT_CONFIG_DIR=/config NUT_CONFPATH=/config/nut
+FROM zackwag/nut2mqtt:1.14.0
+# Writes the NUT and bridge config from the app's options, then starts the usual entrypoint.
+ENTRYPOINT ["python3", "/app/ha_app.py"]

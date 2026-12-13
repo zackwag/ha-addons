@@ -1,0 +1,19 @@
+configuration:
+  mqtt_broker:
+    name: MQTT broker
+    description: MQTT broker host. Leave as core-mosquitto to use the Mosquitto broker app.
+  mqtt_port:
+    name: MQTT port
+  mqtt_username:
+    name: MQTT username
+  mqtt_password:
+    name: MQTT password
+  upses:
+    name: UPSes
+    description: >-
+      One entry per UPS. friendly_name is the Home Assistant device name (entity IDs come from it).
+      name is the UPS name on its NUT server, such as ups. Leave host blank for a UPS plugged into
+      this machine by USB, and set driver if it isn't usbhid-ups (for example nutdrv_qx). For a UPS
+      on another NUT server, set host to that server's address. upscmd_username and upscmd_password
+      add buttons and switches for instant commands like muting the beeper; for a remote UPS, that
+      user must exist in its server's upsd.users.
