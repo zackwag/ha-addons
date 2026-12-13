@@ -13,6 +13,7 @@ The app runs the NUT driver and server for UPSes plugged into this machine by US
 | `mqtt_username` | — | MQTT username |
 | `mqtt_password` | — | MQTT password |
 | `upses` | one USB UPS | The UPSes to bridge; see below |
+| `sensors` | none | Changes or additions to the default sensors; see below |
 
 Each entry in `upses` has:
 
@@ -24,8 +25,25 @@ Each entry in `upses` has:
 | `driver` | no | NUT driver for a USB UPS. Defaults to `usbhid-ups`; many cheaper units need `nutdrv_qx` |
 | `upscmd_username` | no | Adds buttons and switches for instant commands, such as muting the beeper. For a USB UPS the app creates this NUT user |
 | `upscmd_password` | no | Password for `upscmd_username` |
+| `exclude` | no | Keys of default sensors, buttons or switches to leave out, such as `input.transfer.high` |
+| `driver_options` | no | Extra `ups.conf` lines for a USB UPS, such as `offdelay = 600` |
 
-Sensors, buttons and switches follow [`config.yaml.example`](https://github.com/zackwag/nut2mqtt/blob/main/config.yaml.example).
+### Sensors
+
+Each UPS starts with the sensors, buttons and switches in [`config.yaml.example`](https://github.com/zackwag/nut2mqtt/blob/main/config.yaml.example). Each `sensors` entry changes one of those sensors or adds a new one:
+
+| Field | Required | Description |
+| --- | --- | --- |
+| `ups` | yes | The UPS's `friendly_name` |
+| `key` | yes | NUT variable, such as `device.serial`. Run `upsc` on the NUT server to see what the UPS reports |
+| `friendly_name` | for a new key | Entity name |
+| `unit` | no | Unit of measurement |
+| `device_class` | no | Home Assistant device class |
+| `state_class` | no | `measurement`, `total` or `total_increasing` |
+| `icon` | no | Such as `mdi:identifier` |
+| `entity_category` | no | `diagnostic` or `config` |
+
+For a default key, only the fields you set change.
 
 ### A USB UPS
 

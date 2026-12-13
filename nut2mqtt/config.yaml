@@ -19,6 +19,7 @@ options:
     - friendly_name: UPS
       name: ups
       driver: usbhid-ups
+  sensors: []
 schema:
   mqtt_broker: str
   mqtt_port: port
@@ -31,3 +32,16 @@ schema:
       driver: str?
       upscmd_username: str?
       upscmd_password: password?
+      exclude:
+        - str?
+      driver_options:
+        - str?
+  sensors:
+    - ups: str
+      key: str
+      friendly_name: str?
+      unit: str?
+      device_class: str?
+      state_class: list(measurement|total|total_increasing)?
+      icon: str?
+      entity_category: list(diagnostic|config)?

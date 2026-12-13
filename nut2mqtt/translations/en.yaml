@@ -29,3 +29,33 @@ configuration:
         description: Adds buttons and switches for instant commands like muting the beeper. For a remote UPS, this user must exist in its server's upsd.users.
       upscmd_password:
         name: Command password
+      exclude:
+        name: Exclude
+        description: Keys of default sensors, buttons or switches to leave out, such as input.transfer.high.
+      driver_options:
+        name: Driver options
+        description: Extra ups.conf lines for a USB UPS, such as offdelay = 600.
+  sensors:
+    name: Sensors
+    description: Changes or additions to the default sensors. Each entry names a UPS by its friendly name.
+    fields:
+      ups:
+        name: UPS
+        description: Friendly name of the UPS this sensor belongs to.
+      key:
+        name: NUT variable
+        description: Such as device.serial. Run upsc on the NUT server to see what the UPS reports.
+      friendly_name:
+        name: Friendly name
+        description: Required for a variable that isn't a default sensor.
+      unit:
+        name: Unit
+      device_class:
+        name: Device class
+      state_class:
+        name: State class
+      icon:
+        name: Icon
+        description: Such as mdi:identifier.
+      entity_category:
+        name: Entity category
