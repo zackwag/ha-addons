@@ -1,30 +1,42 @@
 # NUT2MQTT
 
-Publishes UPS status from [Network UPS Tools](https://networkupstools.org/) to Home Assistant via MQTT Discovery, with optional buttons and switches for NUT instant commands. See the [project README](https://github.com/zackwag/nut2mqtt) for the bridge config format.
+Publishes UPS status from [Network UPS Tools](https://networkupstools.org/) to Home Assistant via MQTT Discovery, with optional buttons and switches for NUT instant commands. See the [project README](https://github.com/zackwag/nut2mqtt) for the entities it creates.
 
-The app runs the NUT driver and server for a UPS plugged into this machine by USB, and one bridge per UPS. Other UPSes can be bridged from the NUT servers they're already attached to.
+The app runs the NUT driver and server for UPSes plugged into this machine by USB, and one bridge per UPS. It can also bridge UPSes on other NUT servers.
 
-## Setup
+## Configuration
 
-Everything lives in the app's config folder, `addon_configs/<id>_nut2mqtt` on the Samba share (or `/addon_configs/<id>_nut2mqtt` in the Studio Code Server or SSH apps). Install the app, then add:
+| Option | Default | Description |
+| --- | --- | --- |
+| `mqtt_broker` | `core-mosquitto` | MQTT broker host; the default is the Mosquitto broker app |
+| `mqtt_port` | `1883` | MQTT broker port |
+| `mqtt_username` | — | MQTT username |
+| `mqtt_password` | — | MQTT password |
+| `upses` | one USB UPS | The UPSes to bridge; see below |
 
-- `nut/`, the NUT server config for the USB UPS: `nut.conf`, `ups.conf`, `upsd.conf` and `upsd.users`. Start from the [examples](https://github.com/zackwag/nut2mqtt/tree/main/nut). The section name in `ups.conf` (for example `[ups]`) is the UPS name.
-- One bridge config per UPS, such as `den.yaml` and `office.yaml`, in the format of [`config.yaml.example`](https://github.com/zackwag/nut2mqtt/blob/main/config.yaml.example). Point `mqtt.broker` at `core-mosquitto` to use the Mosquitto broker app.
+Each entry in `upses` has:
 
-Each bridge config needs its own `mqtt.client_id` and `mqtt.base_topic`. Each UPS also needs its own `ups.friendly_name`, since entity IDs come from it.
+| Field | Required | Description |
+| --- | --- | --- |
+| `friendly_name` | yes | Home Assistant device name. Entity IDs come from it, so each UPS needs its own |
+| `name` | yes | UPS name on its NUT server, such as `ups` |
+| `host` | no | Leave blank for a UPS plugged into this machine by USB. For a UPS on another NUT server, that server's address |
+| `driver` | no | NUT driver for a USB UPS. Defaults to `usbhid-ups`; many cheaper units need `nutdrv_qx` |
+| `upscmd_username` | no | Adds buttons and switches for instant commands, such as muting the beeper. For a USB UPS the app creates this NUT user |
+| `upscmd_password` | no | Password for `upscmd_username` |
 
-Restart the app after changing any of these files.
+Sensors, buttons and switches follow [`config.yaml.example`](https://github.com/zackwag/nut2mqtt/blob/main/config.yaml.example).
 
-### The USB UPS
+### A USB UPS
 
-Set `ups.name` to the section name from `ups.conf`, such as `ups`. If Home Assistant runs in a VM, pass the UPS through to the VM first. In Proxmox, that's the VM's Hardware → Add → USB Device → Use USB Vendor/Device ID.
+If Home Assistant runs in a VM, pass the UPS through to the VM. In Proxmox, that's the VM's Hardware → Add → USB Device → Use USB Vendor/Device ID.
 
 ### A UPS on another NUT server
 
-Set `ups.name` to `upsname@host`, such as `ups@192.168.1.20`. On that server, `upsd.conf` must listen on the network (`LISTEN 0.0.0.0 3493`). For `commands` or `switches`, `upsd.users` must also have the user from `ups.upscmd_username`.
+On that server, `upsd.conf` must listen on the network (`LISTEN 0.0.0.0 3493`). For instant commands, its `upsd.users` must have the user from `upscmd_username`, with `instcmds` for the commands in use.
 
 ## Moving from the container or a standalone bridge
 
-Stop the old bridge first, since it uses the same `mqtt.client_id`. Copy its `config.yaml` into the config folder under a new name, and for the container, copy its `nut/` folder too. Entity IDs stay the same, because they come from `ups.friendly_name`.
+Stop the old bridge first. Use the same `friendly_name` as its `ups.friendly_name` so the entity IDs stay the same.
 
-Changing a remote UPS's `ups.name` to `upsname@host` changes its device identifier. Home Assistant moves its entities to a new device, and you can delete the empty old one.
+A bridge that used to run on the NUT server itself now reaches it over the network, so its device identifier changes. Home Assistant moves its entities to a new device, and you can delete the empty old one.
