@@ -10,10 +10,22 @@ configuration:
     name: MQTT password
   upses:
     name: UPSes
-    description: >-
-      One entry per UPS. friendly_name is the Home Assistant device name (entity IDs come from it).
-      name is the UPS name on its NUT server, such as ups. Leave host blank for a UPS plugged into
-      this machine by USB, and set driver if it isn't usbhid-ups (for example nutdrv_qx). For a UPS
-      on another NUT server, set host to that server's address. upscmd_username and upscmd_password
-      add buttons and switches for instant commands like muting the beeper; for a remote UPS, that
-      user must exist in its server's upsd.users.
+    description: One entry per UPS, plugged into this machine by USB or on another NUT server.
+    fields:
+      friendly_name:
+        name: Friendly name
+        description: Home Assistant device name. Entity IDs come from it, so each UPS needs its own.
+      name:
+        name: NUT name
+        description: The UPS's name on its NUT server, such as ups.
+      host:
+        name: NUT server
+        description: Leave blank for a UPS plugged into this machine by USB. Otherwise, the address of the NUT server it's attached to.
+      driver:
+        name: Driver
+        description: NUT driver for a USB UPS. Defaults to usbhid-ups; many cheaper units need nutdrv_qx.
+      upscmd_username:
+        name: Command username
+        description: Adds buttons and switches for instant commands like muting the beeper. For a remote UPS, this user must exist in its server's upsd.users.
+      upscmd_password:
+        name: Command password
