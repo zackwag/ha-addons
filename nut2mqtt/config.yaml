@@ -1,5 +1,5 @@
 name: NUT2MQTT
-version: 0.2.0
+version: 0.3.0
 slug: nut2mqtt
 description: >-
   UPS status and controls from Network UPS Tools as Home Assistant entities via
