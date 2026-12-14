@@ -1,1 +1,1 @@
-FROM zackwag/channels2mqtt:1.7.0
+FROM zackwag/channels2mqtt:1.7.1
