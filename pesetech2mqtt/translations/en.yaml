@@ -1,0 +1,11 @@
+configuration:
+  mqtt_host:
+    name: MQTT host
+    description: MQTT broker host. Leave as core-mosquitto to use the Mosquitto broker app.
+  mqtt_port:
+    name: MQTT port
+    description: MQTT broker port.
+  mqtt_username:
+    name: MQTT username
+  mqtt_password:
+    name: MQTT password
