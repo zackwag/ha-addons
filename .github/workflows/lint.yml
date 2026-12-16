@@ -54,3 +54,7 @@ jobs:
         uses: frenck/action-addon-linter@v2.21.3
         with:
           path: ./nut2mqtt
+      - name: pesetech2mqtt
+        uses: frenck/action-addon-linter@v2.21.3
+        with:
+          path: ./pesetech2mqtt

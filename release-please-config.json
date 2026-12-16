@@ -28,6 +28,10 @@
     "nut2mqtt": {
       "component": "nut2mqtt",
       "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
+    },
+    "pesetech2mqtt": {
+      "component": "pesetech2mqtt",
+      "extra-files": [{ "type": "yaml", "path": "config.yaml", "jsonpath": "$.version" }]
     }
   }
 }

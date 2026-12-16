@@ -1,0 +1,20 @@
+name: Pesetech2MQTT
+version: 0.1.0
+slug: pesetech2mqtt
+description: >-
+  Pesetech/Lepu artificial skylights over Bluetooth Mesh as Home Assistant
+  lights via MQTT Discovery
+url: https://github.com/zackwag/pesetech2mqtt
+stage: experimental
+arch:
+  - amd64
+  - aarch64
+services:
+  - mqtt:need
+host_network: true
+privileged:
+  - NET_ADMIN
+  - NET_RAW
+apparmor: false
+map:
+  - app_config:rw
