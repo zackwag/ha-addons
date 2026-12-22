@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/zackwag/ha-addons/compare/nut2mqtt-v0.4.0...nut2mqtt-v0.4.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **nut2mqtt:** update to 1.15.1 ([#29](https://github.com/zackwag/ha-addons/issues/29)) ([c351fac](https://github.com/zackwag/ha-addons/commit/c351facd460ffc031361437fc51ea8a38397a666))
+
 ## [0.4.0](https://github.com/zackwag/ha-addons/compare/nut2mqtt-v0.3.0...nut2mqtt-v0.4.0) (2026-12-13)
 
 
