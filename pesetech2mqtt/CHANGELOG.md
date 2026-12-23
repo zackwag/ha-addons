@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/zackwag/ha-addons/compare/pesetech2mqtt-v0.3.0...pesetech2mqtt-v0.3.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **pesetech2mqtt:** update to 2.0.1 ([#35](https://github.com/zackwag/ha-addons/issues/35)) ([b53a9b3](https://github.com/zackwag/ha-addons/commit/b53a9b3b205d6ba184442cd9ba6f7874ce8f77b4))
+
 ## [0.3.0](https://github.com/zackwag/ha-addons/compare/pesetech2mqtt-v0.2.0...pesetech2mqtt-v0.3.0) (2026-12-16)
 
 

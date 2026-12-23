@@ -1,5 +1,5 @@
 name: Pesetech2MQTT
-version: 0.3.0
+version: 0.3.1
 slug: pesetech2mqtt
 description: >-
   Pesetech/Lepu artificial skylights over Bluetooth Mesh as Home Assistant
