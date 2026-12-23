@@ -1,5 +1,5 @@
 name: Starling2MQTT
-version: 0.2.0
+version: 0.2.1
 slug: starling2mqtt
 description: Nest devices from a Starling Home Hub in Home Assistant via MQTT Discovery
 url: https://github.com/zackwag/starling2mqtt
