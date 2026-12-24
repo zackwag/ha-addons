@@ -3,5 +3,5 @@
   "starling2mqtt": "0.2.1",
   "ecobeealerts2mqtt": "0.2.0",
   "nut2mqtt": "0.4.2",
-  "pesetech2mqtt": "0.3.0"
+  "pesetech2mqtt": "0.3.1"
 }
