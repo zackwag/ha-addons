@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/zackwag/ha-addons/compare/channels2mqtt-v1.8.1...channels2mqtt-v1.9.0) (2027-01-01)
+
+
+### Features
+
+* **channels2mqtt:** update to 2.0.0 ([#40](https://github.com/zackwag/ha-addons/issues/40)) ([9222e25](https://github.com/zackwag/ha-addons/commit/9222e259bd52d78d2aab202e1541628bf40ba9f4))
+
 ## [1.8.1](https://github.com/zackwag/ha-addons/compare/channels2mqtt-v1.8.0...channels2mqtt-v1.8.1) (2026-12-14)
 
 
